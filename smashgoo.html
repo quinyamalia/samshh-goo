@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmashGoo — booking lapangan badminton online. Pilih jadwal, bayar, dan langsung main di GOR favoritmu." />
+  <meta name="theme-color" content="#0f766e" />
+  <title>SmashGoo — Booking Lapangan Badminton</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏸</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="smashgoo.css" />
+</head>
+<body>
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar" id="app-topbar">
+    <div class="topbar-inner">
+      <div
+        class="brand-logo"
+        onclick="goHomeOrDashboard()"
+        role="button"
+        tabindex="0"
+        aria-label="SmashGoo — kembali ke beranda"
+        onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); goHomeOrDashboard(); }"
+      >
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="9.5" cy="9.5" rx="5.8" ry="6.7" transform="rotate(-45 9.5 9.5)" />
+            <path d="m14 14 6 6" />
+            <path d="M6.2 6.2 12.8 12.8" />
+            <path d="M9 4.8 13.2 9" />
+            <path d="M4.8 9 9 13.2" />
+          </svg>
+        </span>
+        <span class="brand-text">Smash<span>Goo</span></span>
+      </div>
+
+      <nav id="main-top-nav" class="top-nav-links" aria-label="Navigasi utama">
+        <button id="nav-courts" type="button" class="top-nav-btn active" onclick="goToHomeNav(this)">
+          Beranda
+        </button>
+        <button id="nav-schedule" type="button" class="top-nav-btn" onclick="openScheduleNav(this)">
+          Jadwal
+        </button>
+        <button id="nav-booking" type="button" class="top-nav-btn" onclick="openBookingNav(this)">
+          Booking
+        </button>
+        <button id="nav-history" type="button" class="top-nav-btn" onclick="openHistoryNav(this)">
+          Riwayat
+        </button>
+        <button id="nav-profile" type="button" class="top-nav-btn hidden" onclick="openProfileNav(this)">
+          Profil
+        </button>
+        <button id="nav-login" type="button" class="top-nav-btn nav-login" onclick="focusLoginForm()">
+          Masuk
+        </button>
+      </nav>
+
+      <div id="guest-top-actions" class="top-actions hidden" aria-hidden="true"></div>
+
+      <div id="logged-top-actions" class="top-actions hidden">
+        <span id="header-today-date" class="date-chip"></span>
+        <button id="header-add-gor-btn" type="button" class="btn btn-primary btn-sm" onclick="openAddGorModal()">+ Tambah GOR</button>
+        <button id="btn-switch-owner" type="button" class="btn btn-outline btn-sm hidden" onclick="switchToOwnerDashboard()">
+          Panel Pemilik
+        </button>
+        <button id="btn-switch-superadmin" type="button" class="btn btn-outline btn-sm hidden" onclick="switchToSuperAdminDashboard()">
+          Super Admin
+        </button>
+        <div class="user-chip">
+          <div id="user-avatar" class="avatar-circle">U</div>
+          <span id="user-display-name">Halo</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="logout()">Keluar</button>
+      </div>
+
+      <button
+        id="mobile-nav-toggle"
+        class="mobile-nav-toggle"
+        type="button"
+        onclick="toggleMobileNav()"
+        aria-label="Buka menu"
+        aria-expanded="false"
+        aria-controls="main-top-nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HALAMAN LOGIN / HOME ================= -->
+  <section id="login-section" class="login-section">
+    <div class="hero-court-stage">
+      <div class="court-lines-overlay" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-1" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-2" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="badge-24jam">
+            <div class="num">24/7</div>
+            <div class="txt">lapangan buka<br />setiap hari</div>
+          </div>
+          <h1 class="hero-headline">Pilih jam,<br /><span class="hl">bayar</span>, langsung main.</h1>
+          <p class="hero-sub">
+            Rasakan sensasi main badminton tanpa ribet. Temukan GOR terdekat, cek slot kosong secara real-time, dan kunci jadwal favoritmu dalam hitungan detik.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-hero-primary" onclick="startBookingNow()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="15" rx="3" />
+                <path d="M8 3v4M16 3v4M3 10h18" />
+                <path d="m9 14.5 2 2 4-4" />
+              </svg>
+              Booking Sekarang
+            </button>
+            <button type="button" class="btn btn-hero-ghost" onclick="openScheduleNav()">
+              Lihat Jadwal
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="hero-perks">
+            <div class="hero-perk">
+              <span class="hero-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <div class="hero-perk-text">
+                <strong>Buka 24 Jam</strong>
+                <span>Main kapan pun kamu mau</span>
+              </div>
+            </div>
+            <div class="hero-perk">
+              <span class="hero-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="3" />
+                  <path d="M8 3v4M16 3v4M3 10h18" />
+                  <path d="m9 15 2 2 4-4" />
+                </svg>
+              </span>
+              <div class="hero-perk-text">
+                <strong>Cek Jadwal Kosong</strong>
+                <span>Slot real-time tanpa antre</span>
+              </div>
+            </div>
+            <div class="hero-perk">
+              <span class="hero-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5L13 2Z" />
+                </svg>
+              </span>
+              <div class="hero-perk-text">
+                <strong>Booking Mudah</strong>
+                <span>Konfirmasi instan, langsung main</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-halo"></div>
+
+          <div class="showcase">
+            <div class="showcase-head">
+              <span class="showcase-brand">
+                <span class="showcase-live-dot"></span>
+                SmashGoo Arena
+              </span>
+              <span class="showcase-tag">Live court</span>
+            </div>
+
+            <div class="showcase-court">
+              <div class="mini-court">
+                <span class="mini-court-line mini-court-line--net"></span>
+                <span class="mini-court-line mini-court-line--short"></span>
+                <span class="mini-court-line mini-court-line--long"></span>
+              </div>
+
+              <svg class="flight-trail" viewBox="0 0 400 400" preserveAspectRatio="none">
+                <path class="trail-main" d="M52,312 C92,214 150,152 208,224 C258,286 300,314 330,206 C352,130 330,84 276,66" />
+                <path class="trail-soft" d="M74,96 C148,44 250,86 326,142" />
+              </svg>
+
+              <div class="flying-shuttle shuttle-main">
+                <svg viewBox="0 0 64 40" role="presentation">
+                  <path d="M47 11 10 2C4 12 4 28 10 38l37-9V11Z" fill="#ffffff" stroke="#d5e6e4" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M47 20 10 8M47 20 8 20M47 20 10 32M47 20 20 5M47 20 20 35" fill="none" stroke="#cfe3e0" stroke-width="1" />
+                  <path d="M47 11h4.5a9 9 0 0 1 0 18H47V11Z" fill="#f59e0b" />
+                  <path d="M47 11v18" stroke="#d97706" stroke-width="1.4" />
+                  <ellipse cx="52" cy="20" rx="3.6" ry="8.6" fill="#fbbf24" opacity=".6" />
+                </svg>
+              </div>
+
+              <div class="flying-shuttle shuttle-mini">
+                <svg viewBox="0 0 64 40" role="presentation">
+                  <path d="M47 11 10 2C4 12 4 28 10 38l37-9V11Z" fill="#ffffff" stroke="#d5e6e4" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M47 20 10 8M47 20 8 20M47 20 10 32M47 20 20 5M47 20 20 35" fill="none" stroke="#cfe3e0" stroke-width="1" />
+                  <path d="M47 11h4.5a9 9 0 0 1 0 18H47V11Z" fill="#f59e0b" />
+                  <path d="M47 11v18" stroke="#d97706" stroke-width="1.4" />
+                </svg>
+              </div>
+
+              <div class="court-floor-shadow"></div>
+            </div>
+
+            <div class="showcase-stats">
+              <div><strong>24/7</strong><span>Jam buka</span></div>
+              <div><strong>3+</strong><span>Lapangan</span></div>
+              <div><strong>100%</strong><span>Online</span></div>
+            </div>
+          </div>
+
+          <div class="visual-chip visual-chip--a">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5L13 2Z" />
+            </svg>
+            Slot real-time
+          </div>
+          <div class="visual-chip visual-chip--b">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12 4.5 4.5L19 7" />
+            </svg>
+            Tanpa antre
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-band">
+      <div class="auth-band-glow" aria-hidden="true"></div>
+      <div class="auth-band-inner">
+        <div class="auth-band-copy">
+          <span class="auth-band-eyebrow">Masuk &amp; mulai main</span>
+          <h2>Satu akun untuk semua lapangan favoritmu.</h2>
+          <p>Masuk untuk melihat jadwal real-time, mengunci slot, dan mengelola seluruh booking dalam satu dashboard yang rapi.</p>
+          <ul class="auth-benefits">
+            <li><span aria-hidden="true">✓</span> Konfirmasi booking instan</li>
+            <li><span aria-hidden="true">✓</span> Riwayat dan jadwal tersimpan otomatis</li>
+            <li><span aria-hidden="true">✓</span> Dashboard terpisah untuk user dan admin</li>
+          </ul>
+          <div class="auth-band-badge">
+            <strong>24/7</strong>
+            <span>Booking online<br />setiap hari</span>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-head">
+            <span class="auth-eyebrow">Masuk akun</span>
+            <h2>Masuk ke SmashGoo</h2>
+            <p class="auth-sub">Gunakan email dan password untuk mulai booking lapangan favoritmu.</p>
+          </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+              </span>
+              <input
+                id="login-email"
+                type="email"
+                class="form-control has-icon"
+                placeholder="nama@email.com"
+                autocomplete="email"
+                inputmode="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2.5" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                  <path d="M12 14.5v2" />
+                </svg>
+              </span>
+              <input
+                id="login-password"
+                type="password"
+                class="form-control has-icon has-icon-right"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePasswordVisibility()"
+                aria-label="Tampilkan password"
+                aria-pressed="false"
+                title="Tampilkan / sembunyikan password"
+              >
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                  <circle cx="12" cy="12" r="2.6" />
+                </svg>
+                <svg class="eye-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3l18 18" />
+                  <path d="M10.6 6.1A10.9 10.9 0 0 1 12 6c6 0 9.5 6 9.5 6a16.6 16.6 0 0 1-3 3.7" />
+                  <path d="M6.2 6.2C3.9 8 2.5 12 2.5 12s3.5 6 9.5 6a10.6 10.6 0 0 0 4-.8" />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary btn-block btn-login" id="login-submit">
+            <span class="btn-login-label">Masuk</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <svg class="btn-login-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </button>
+        </form>
+
+        <p class="auth-footnote">Aman, cepat, dan tanpa antre.</p>
+
+        <div class="auth-demo">
+          <span class="auth-demo-title">Akun demo — klik untuk isi otomatis</span>
+          <button type="button" class="auth-demo-row" onclick="fillDemoLogin('admin')">
+            <b>Admin</b><span>admin@smashgoo.id · admin123</span>
+          </button>
+          <button type="button" class="auth-demo-row" onclick="fillDemoLogin('user')">
+            <b>User</b><span>budi@email.com · user123</span>
+          </button>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD PEMAIN ================= -->
+  <main id="customer-dashboard" class="page-container hidden">
+    <!-- Daftar Lapangan -->
+    <section id="court-list-section">
+      <div class="section-banner">
+        <div class="banner-copy">
+          <span class="banner-eyebrow">Booking lapangan</span>
+          <h1>Pilih jam, bayar, langsung main.</h1>
+          <p>Booking lapangan badminton favoritmu tanpa antre dan terhubung ke database SmashGoo.</p>
+        </div>
+        <button id="banner-add-gor-btn" type="button" class="btn btn-primary" onclick="openAddGorModal()">+ Daftarkan GOR Baru</button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.4-3.4" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari nama GOR, lapangan, atau lokasi..."
+            oninput="filterCourts()"
+          />
+        </div>
+        <div id="court-filters" class="filter-chips" aria-label="Filter tipe lapangan">
+          <button type="button" class="chip active" onclick="setCourtFilter('Semua', this)">Semua</button>
+          <button type="button" class="chip" onclick="setCourtFilter('Single', this)">Single</button>
+          <button type="button" class="chip" onclick="setCourtFilter('Double', this)">Double</button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <span id="active-location-summary" class="meta-pill">Lokasi GOR</span>
+        <span id="court-count" class="meta-count">0 lapangan tersedia</span>
+      </div>
+
+      <div id="court-grid" class="court-grid"></div>
+    </section>
+
+    <!-- Detail & Pilih Jadwal -->
+    <section id="court-detail-section" class="hidden">
+      <button
+        type="button"
+        class="btn btn-outline btn-sm detail-back"
+        onclick="switchTab('court-list-section', document.getElementById('nav-courts'))"
+      >
+        &larr; Kembali ke Daftar Lapangan
+      </button>
+
+      <div class="detail-card">
+        <img id="detail-img" class="detail-hero-img" src="" alt="Foto Lapangan" />
+        <div class="detail-body">
+          <div class="detail-top-meta">
+            <div class="detail-meta-left">
+              <div id="detail-gor-name" class="court-gor-name"></div>
+              <h2 id="detail-title" class="detail-title"></h2>
+              <p id="detail-location" class="detail-location"></p>
+              <div id="detail-facilities" class="detail-facilities"></div>
+            </div>
+            <div class="detail-meta-right">
+              <span id="detail-type-badge" class="tag-badge"></span>
+              <div class="detail-price">
+                <span id="detail-price"></span> <small>/ jam</small>
+              </div>
+            </div>
+          </div>
+
+          <div id="detail-owner-contact" class="owner-contact-box hidden">
+            <div>
+              Kontak Admin GOR: <strong id="detail-owner-phone"></strong>
+            </div>
+            <a id="detail-owner-phone-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              Chat WhatsApp GOR
+            </a>
+          </div>
+
+          <h3 class="block-title">Pilih Tanggal</h3>
+          <div id="date-picker-list" class="date-picker-list"></div>
+
+          <h3 class="block-title">
+            Pilih Jam Bermain — <span id="selected-full-date-label" class="selected-date"></span>
+          </h3>
+          <div class="time-slots-grid">
+            <div class="time-slot" data-time="08:00" onclick="selectTime(this)">08:00</div>
+            <div class="time-slot" data-time="09:00" onclick="selectTime(this)">09:00</div>
+            <div class="time-slot" data-time="10:00" onclick="selectTime(this)">10:00</div>
+            <div class="time-slot" data-time="11:00" onclick="selectTime(this)">11:00</div>
+            <div class="time-slot" data-time="13:00" onclick="selectTime(this)">13:00</div>
+            <div class="time-slot" data-time="14:00" onclick="selectTime(this)">14:00</div>
+            <div class="time-slot" data-time="15:00" onclick="selectTime(this)">15:00</div>
+            <div class="time-slot" data-time="16:00" onclick="selectTime(this)">16:00</div>
+            <div class="time-slot" data-time="19:00" onclick="selectTime(this)">19:00</div>
+            <div class="time-slot" data-time="20:00" onclick="selectTime(this)">20:00</div>
+            <div class="time-slot" data-time="21:00" onclick="selectTime(this)">21:00</div>
+          </div>
+
+          <div class="booking-summary-bar">
+            <div>
+              <div class="summary-hint">Siap main sesuai jadwal terpilih?</div>
+              <div class="summary-main">Konfirmasi langsung tercatat di riwayat &amp; database.</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="processBooking()">Konfirmasi Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Riwayat Booking -->
+    <section id="history-section" class="hidden">
+      <div class="section-banner">
+        <div class="banner-copy">
+          <span class="banner-eyebrow">Aktivitas bermain</span>
+          <h1>Riwayat Booking</h1>
+          <p>Pantau jadwal bermain yang akan datang, sudah selesai, atau dibatalkan.</p>
+        </div>
+      </div>
+
+      <div id="history-filters" class="filter-chips history-filters" aria-label="Filter riwayat booking">
+        <button type="button" class="chip active" onclick="filterHistory('Semua', this)">Semua</button>
+        <button type="button" class="chip" onclick="filterHistory('Akan Datang', this)">Akan Datang</button>
+        <button type="button" class="chip" onclick="filterHistory('Selesai', this)">Selesai</button>
+        <button type="button" class="chip" onclick="filterHistory('Dibatalkan', this)">Dibatalkan</button>
+      </div>
+
+      <div id="history-list"></div>
+    </section>
+
+    <!-- Profil Pengguna -->
+    <section id="profile-section" class="hidden">
+      <div class="section-banner">
+        <div class="banner-copy">
+          <span class="banner-eyebrow">Akun saya</span>
+          <h1>Profil Saya</h1>
+          <p>Kelola informasi kontak dan lihat statistik aktivitas bermainmu.</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>Data Kontak</h3>
+            <span id="profile-role-badge" class="role-badge">Pemain</span>
+          </div>
+
+          <form onsubmit="updateProfileInfo(event)">
+            <div class="form-group">
+              <label for="prof-name">Username</label>
+              <input id="prof-name" type="text" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+              <label for="prof-email-input">Email</label>
+              <input id="prof-email-input" type="email" class="form-control" placeholder="nama@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="prof-phone-input">Nomor WhatsApp / HP</label>
+              <input id="prof-phone-input" type="text" class="form-control" placeholder="08xxxxxxxxxx" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Profil</button>
+          </form>
+
+          <div id="owner-access-card" class="access-card hidden">
+            <p>Anda memiliki GOR terdaftar.</p>
+            <button type="button" class="btn btn-outline btn-block" onclick="switchToOwnerDashboard()">Buka Panel Pemilik GOR</button>
+          </div>
+
+          <div id="superadmin-access-card" class="access-card hidden">
+            <button type="button" class="btn btn-outline btn-block" onclick="switchToSuperAdminDashboard()">Buka Dashboard Super Admin</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>Statistik Booking</h3>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong id="stat-total">0</strong>
+              <span>Total</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-upcoming">0</strong>
+              <span>Akan Datang</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-done">0</strong>
+              <span>Selesai</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DASHBOARD PEMILIK GOR ================= -->
+  <section id="owner-dashboard" class="page-container hidden">
+    <div class="section-banner">
+      <div class="banner-copy">
+        <span class="banner-eyebrow">Panel pemilik</span>
+        <h1 id="owner-dashboard-title">Panel Pemilik GOR</h1>
+        <p>Tanggal: <span id="owner-today-date"></span></p>
+      </div>
+      <div class="banner-actions">
+        <button type="button" class="btn btn-primary" onclick="openAddGorModal()">+ Tambah Lapangan</button>
+        <button type="button" class="btn btn-outline" onclick="switchToCustomerDashboard()">Mode Pemain</button>
+      </div>
+    </div>
+
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card">
+        <small>Lapangan terdaftar</small>
+        <strong id="owner-courts-count">0</strong>
+      </div>
+      <div class="admin-stat-card">
+        <small>Total pesanan masuk</small>
+        <strong id="owner-total-orders">0</strong>
+      </div>
+      <div class="admin-stat-card">
+        <small>Estimasi pendapatan</small>
+        <strong id="owner-total-revenue">Rp 0</strong>
+      </div>
+    </div>
+
+    <div class="admin-two-col">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Lapangan Milik Saya</h3>
+        </div>
+        <div id="owner-my-courts"></div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Pesanan Masuk</h3>
+        </div>
+        <div id="owner-booking-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD SUPER ADMIN ================= -->
+  <section id="superadmin-dashboard" class="page-container hidden">
+    <div class="section-banner">
+      <div class="banner-copy">
+        <span class="banner-eyebrow">Kontrol sistem</span>
+        <h1>Dashboard Super Admin</h1>
+        <p>Pantau seluruh GOR, lapangan, dan transaksi — <span id="sa-today-date"></span></p>
+      </div>
+      <div class="banner-actions">
+        <button type="button" class="btn btn-primary" onclick="openAddGorModal()">+ Tambah GOR</button>
+        <button type="button" class="btn btn-outline" onclick="switchToCustomerDashboard()">Mode Pemain</button>
+      </div>
+    </div>
+
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card">
+        <small>Total GOR</small>
+        <strong id="sa-total-gors">0</strong>
+      </div>
+      <div class="admin-stat-card">
+        <small>Total lapangan (<span id="sa-courts-count">0</span>)</small>
+        <strong id="sa-total-courts">0</strong>
+      </div>
+      <div class="admin-stat-card">
+        <small>Total transaksi</small>
+        <strong id="sa-total-orders">0</strong>
+      </div>
+      <div class="admin-stat-card">
+        <small>Total omzet sistem</small>
+        <strong id="sa-total-revenue">Rp 0</strong>
+      </div>
+    </div>
+
+    <div class="admin-two-col">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Semua Lapangan</h3>
+        </div>
+        <div id="sa-all-courts"></div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-head head-with-select">
+          <h3>Semua Transaksi</h3>
+          <select id="sa-booking-filter" class="compact-select" onchange="renderSuperAdminDashboard()">
+            <option value="Semua">Semua Status</option>
+            <option value="Akan Datang">Akan Datang</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+        <div id="sa-all-bookings"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODAL TAMBAH GOR ================= -->
+  <div id="add-gor-modal" class="modal-backdrop hidden" onclick="handleAddGorOutsideClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="add-gor-title">
+      <div class="modal-head">
+        <h3 id="add-gor-title">Tambah GOR / Lapangan Baru</h3>
+        <button type="button" class="modal-close" onclick="closeAddGorModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="add-gor-form" onsubmit="handleAddGorSubmit(event)">
+        <div class="form-group">
+          <label for="gor-name">Nama GOR</label>
+          <input id="gor-name" type="text" class="form-control" placeholder="Contoh: GOR Garuda Arena" required />
+        </div>
+        <div class="form-group">
+          <label for="gor-location">Lokasi / Alamat</label>
+          <input id="gor-location" type="text" class="form-control" placeholder="Contoh: Tebet, Jakarta Selatan" required />
+        </div>
+        <div class="form-group">
+          <label for="gor-phone">No. WhatsApp GOR</label>
+          <input id="gor-phone" type="text" class="form-control" placeholder="081234567890" required />
+        </div>
+        <div class="form-group">
+          <label for="gor-court-name">Nama Lapangan</label>
+          <input id="gor-court-name" type="text" class="form-control" placeholder="Contoh: LAPANGAN 1" required />
+        </div>
+        <div class="form-group">
+          <label for="gor-type">Tipe Lapangan</label>
+          <select id="gor-type">
+            <option value="Double">Double</option>
+            <option value="Single">Single</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="gor-price">Harga per Jam (Rp)</label>
+          <input id="gor-price" type="number" class="form-control" value="65000" min="10000" step="5000" required />
+        </div>
+        <div class="form-group">
+          <label for="gor-facilities">Fasilitas (pisahkan dengan koma)</label>
+          <input id="gor-facilities" type="text" class="form-control" placeholder="Full AC, Kantin, Parkir Luas" />
+        </div>
+        <div class="form-group">
+          <label for="gor-photo-file">Foto Lapangan (Opsional)</label>
+          <input id="gor-photo-file" type="file" accept="image/*" class="form-control" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeAddGorModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Lapangan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL INFORMASI / KONFIRMASI ================= -->
+  <div id="info-modal" class="modal-backdrop hidden" onclick="handleModalOutsideClick(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Informasi</h3>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="footer-logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="9.5" cy="9.5" rx="5.8" ry="6.7" transform="rotate(-45 9.5 9.5)" />
+              <path d="m14 14 6 6" />
+              <path d="M6.2 6.2 12.8 12.8" />
+              <path d="M9 4.8 13.2 9" />
+              <path d="M4.8 9 9 13.2" />
+            </svg>
+          </span>
+          <span class="footer-logo-text">Smash<span>Goo</span></span>
+        </div>
+        <p>Platform booking lapangan badminton yang cepat, praktis, dan terhubung langsung dengan GOR favoritmu.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <button type="button" class="footer-link" onclick="goToHomeNav()">Beranda</button>
+        <button type="button" class="footer-link" onclick="openScheduleNav()">Jadwal</button>
+        <button type="button" class="footer-link" onclick="openBookingNav()">Booking</button>
+        <button type="button" class="footer-link" onclick="openHistoryNav()">Riwayat</button>
+        <button type="button" class="footer-link" onclick="focusLoginForm()">Masuk</button>
+      </div>
+
+      <div class="footer-links">
+        <h4>Bantuan</h4>
+        <p class="footer-contact">Butuh bantuan booking?<br />Tim SmashGoo siap membantu.</p>
+        <p class="footer-note">Senin–Minggu<br />08.00–22.00 WIB</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 SmashGoo. Seluruh hak cipta dilindungi.</span>
+      <span class="footer-tagline">Main lebih mudah, main lebih seru.</span>
+    </div>
+  </footer>
+
+  <script src="smashgoo.js"></script>
+</body>
+</html>
